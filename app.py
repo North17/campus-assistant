@@ -1,6 +1,10 @@
 """Local web page: python app.py, then open http://127.0.0.1:8000"""
 import json
 import re
+import socket
+import sys
+import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from document import PDF_FILE, Document
@@ -48,14 +52,36 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
 
+def start_server(host, port):
+    """Serve in the background. Host 127.0.0.1 is this laptop only; 0.0.0.0 also lets phones on the Wi-Fi in."""
+    server = ThreadingHTTPServer((host, port), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return server
+
+
+def wifi_address():
+    """This laptop's address on the Wi-Fi, or None. Nothing is sent: it only asks which network would be used."""
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+        try:
+            s.connect(("10.255.255.255", 1))
+            return s.getsockname()[0]
+        except OSError:
+            return None
+
+
 if __name__ == "__main__":
+    wifi = "--wifi" in sys.argv
     print("Loading the model...")
     r = bot.ask("What is a unit?")
     print(f"Warm-up: search {r['search_s']:.1f} s, load {r['load_s']:.1f} s, "
           f"read {r['tokens_read']} tokens in {r['read_s']:.1f} s, "
           f"wrote {r['tokens_written']} tokens in {r['write_s']:.1f} s")
+    start_server("0.0.0.0" if wifi else "127.0.0.1", 8000)
     print("Ready: open http://127.0.0.1:8000  (Ctrl+C to stop)")
+    if wifi:
+        print(f"On a phone on the same Wi-Fi: http://{wifi_address()}:8000")
     try:
-        ThreadingHTTPServer(("127.0.0.1", 8000), Handler).serve_forever()
+        while True:
+            time.sleep(1)
     except KeyboardInterrupt:        # Ctrl+C
         print("Stopped.")

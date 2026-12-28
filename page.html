@@ -339,6 +339,9 @@
         border-bottom: 1px solid var(--line);
         font-size: 14.5px;
       }
+      #bar > * {
+        white-space: nowrap;
+      }
       #bar input {
         flex: none;
         width: 52px;
@@ -408,6 +411,9 @@
       @media (max-width: 900px) {
         #divider,
         .open #drawer {
+          display: none;
+        }
+        #bar label {
           display: none;
         }
         #close {
@@ -526,7 +532,14 @@
       }
 
       // ---------- Online / offline badge ----------
+      // True when the page is open on a phone or another device, not on the laptop running the model.
+      const isRemote = !["127.0.0.1", "localhost"].includes(location.hostname);
+
       function updateNetworkBadge() {
+        if (isRemote) {
+          networkBadge.textContent = "Answered by the laptop";
+          return;
+        }
         const offline = !navigator.onLine;
         networkBadge.textContent = offline ? "No internet, still working" : "Runs on this laptop";
         networkBadge.classList.toggle("off", offline);
@@ -720,7 +733,7 @@
         warning.hidden = warning.textContent === "";
 
         timing.hidden = false;
-        timing.textContent = `Answered in ${result.total_s.toFixed(1)} seconds on this laptop. No cloud service was used.`;
+        timing.textContent = `Answered in ${result.total_s.toFixed(1)} seconds on ${isRemote ? "the" : "this"} laptop. No AI cloud service was used.`;
         // The full breakdown appears when you hover over the line.
         timing.title = [
           `Search ${result.search_s.toFixed(1)} s`,
@@ -753,7 +766,7 @@
           // fetch throws a TypeError when it cannot reach app.py.
           const serverStopped = error instanceof TypeError;
           answerText.textContent = serverStopped
-            ? "The assistant has stopped. Start app.py again, then retry."
+            ? "Can't reach the assistant. Check that it is still running, then retry."
             : error.message;
         }
         askButton.disabled = false;

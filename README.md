@@ -19,6 +19,10 @@ python app.py
 
 The first start can take a couple of minutes while the model loads into memory. Wait for "Ready", then open http://127.0.0.1:8000. To ask from the terminal: `python rag.py "How many courses can I take with a 9-unit thesis?"`
 
+**Desktop icon (Windows).** Run `python create_shortcut.py` once. The icon starts Ollama and the assistant without a command window, and closing its small window stops the assistant.
+
+**On a phone.** Choose "Use on a phone" in that window, or run `python app.py --wifi`, then open the address it shows on a phone on the same Wi-Fi. The model still runs on the laptop. Anyone on that Wi-Fi can use it while this is on.
+
 ## How it works
 
 1. **Reading the PDF** (`ingest.py`). The regulations print clause numbers in the right margin, and plain text extraction puts them after the paragraph they belong to. This reads word positions instead, so each passage is one clause (or part of a long one) with its number and page. The result is already in `data/`.
