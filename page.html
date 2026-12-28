@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Campus rules assistant</title>
+    <link rel="icon" href="/icon.ico" />
     <style>
       :root {
         --ink: #17231f;
@@ -48,6 +49,24 @@
         font-size: 26px;
         line-height: 1.25;
         margin: 0;
+      }
+      #brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      /* The app icon in reverse, so it stands out on the green header */
+      #logo {
+        flex: none;
+        width: 50px;
+        height: 50px;
+        border-radius: 11px;
+        background: #fff;
+        color: var(--green);
+        font:
+          bold 36px/46px "Times New Roman",
+          serif;
+        text-align: center;
       }
       header p {
         margin: 4px 0 0;
@@ -434,9 +453,12 @@
       <div id="left">
         <header>
           <div>
-            <div>
-              <h1>Campus rules assistant</h1>
-              <p>BITS Pilani Academic Regulations, March 2023</p>
+            <div id="brand">
+              <span id="logo" aria-hidden="true">§</span>
+              <div>
+                <h1>Campus rules assistant</h1>
+                <p>BITS Pilani Academic Regulations, March 2023</p>
+              </div>
             </div>
             <div id="tools">
               <span id="net"></span>

@@ -32,6 +32,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send(PAGE.encode(), "text/html; charset=utf-8")
         elif self.path == "/document":
             self.send_json({"pages": len(document.pdf), "clauses": document.clauses})
+        elif self.path == "/icon.ico":
+            self.send((HERE / "icon.ico").read_bytes(), "image/x-icon")
         elif self.path == "/regulations.pdf":
             self.send(PDF_FILE.read_bytes(), "application/pdf")
         elif page and 1 <= int(page[1]) <= len(document.pdf):

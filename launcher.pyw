@@ -2,6 +2,7 @@
 
 Run create_shortcut.py once to put an icon for it on the desktop.
 """
+import ctypes
 import os
 import subprocess
 import threading
@@ -45,12 +46,15 @@ def start_ollama():
 class Launcher:
     def __init__(self):
         self.app = self.error = self.phone_server = None
+        if os.name == "nt":     # without this, the taskbar shows Python's icon instead of ours
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("CampusRulesAssistant")
         self.window = tk.Tk()
+        self.window.withdraw()  # stay hidden until it is in place
         self.window.title("Campus rules assistant")
         self.window.configure(bg="white", padx=26, pady=20)
         self.window.resizable(False, False)
         if os.name == "nt":
-            self.window.iconbitmap(HERE / "icon.ico")
+            self.window.iconbitmap(default=str(HERE / "icon.ico"))
 
         tk.Label(self.window, text="Campus rules assistant", bg="white", fg=GREEN,
                  font=("Segoe UI", 16, "bold")).pack(anchor="w")
@@ -63,8 +67,17 @@ class Launcher:
         self.phone_text.pack(anchor="w", pady=(8, 0))
         tk.Label(self.window, text="Closing this window stops the assistant.", bg="white", fg="#5a6762",
                  font=("Segoe UI", 9)).pack(anchor="w", pady=(10, 0))
+        self.centre()
         threading.Thread(target=self.start, daemon=True).start()
         self.check_started()
+
+    def centre(self):
+        self.window.update_idletasks()      # work out the window's size first
+        self.window.minsize(self.window.winfo_reqwidth(), 0)    # keep this width when the text changes
+        x = (self.window.winfo_screenwidth() - self.window.winfo_reqwidth()) // 2
+        y = (self.window.winfo_screenheight() - self.window.winfo_reqheight()) // 2
+        self.window.geometry(f"+{x}+{y}")
+        self.window.deiconify()
 
     def button(self, text, command, background, colour):
         b = tk.Button(self.window, text=text, command=command, bg=background, fg=colour, state="disabled",
