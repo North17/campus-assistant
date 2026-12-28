@@ -21,9 +21,10 @@ The first start can take a couple of minutes while the model loads into memory. 
 
 ## How it works
 
-1. **Reading the PDF** (`ingest.py`). The regulations print clause numbers in the right margin, and plain text extraction puts them after the paragraph they belong to. This reads word positions instead, so each passage is one clause (or part of a long one) with its number and page. The result is already in `data/`, so you don't need the PDF.
+1. **Reading the PDF** (`ingest.py`). The regulations print clause numbers in the right margin, and plain text extraction puts them after the paragraph they belong to. This reads word positions instead, so each passage is one clause (or part of a long one) with its number and page. The result is already in `data/`.
 2. **Finding passages** (`rag.py`). Two searches run: by meaning (embeddings) and by keyword (BM25). Their rankings are merged and the top 4 passages are kept.
 3. **Answering** (`rag.py`). A 1.9-billion-parameter model answers from those passages only, or says the document doesn't cover it. The page warns you if the answer cites a clause the model wasn't shown.
+4. **Checking the source** (`document.py`). The PDF opens in a side panel. Clicking a clause number in the answer, or "Show in PDF" on a passage, jumps to that clause and highlights it.
 
 ## Results
 
@@ -76,6 +77,6 @@ These are from the "after" version.
 
 ## Source and tools
 
-- Document: *Academic Regulations*, BITS Pilani, eighteenth printing, March 2023. Copyright BITS Pilani; the text in `data/` is included so the project runs without the PDF. Check the official document before acting on an answer.
-- To rebuild the index: `python ingest.py regulations.pdf`, then delete `data/embeddings.npy`.
+- Document: *Academic Regulations*, BITS Pilani, eighteenth printing, March 2023. Copyright BITS Pilani; the PDF and its text are in `data/` so the project runs offline. Check the official document before acting on an answer.
+- To rebuild the index: `python ingest.py data/regulations.pdf`, then delete `data/embeddings.npy`.
 - AI tools used: Claude (Anthropic) wrote most of the code and this README with me, suggested topics and draft answers for the test questions, and suggested some grades. I wrote the questions, ran the tests on my laptop and made the final grading decisions.

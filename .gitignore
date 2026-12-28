@@ -1,5 +1,6 @@
 __pycache__/
 .venv/
 *.pdf
+!data/regulations.pdf
 eval/questions-starter.csv
 eval/results-hybrid-suggested.csv

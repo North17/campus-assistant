@@ -225,51 +225,278 @@
           padding: 18px;
         }
       }
+
+      /* Document panel */
+      #layout {
+        display: flex;
+        align-items: flex-start;
+      }
+      #left {
+        flex: 1;
+        min-width: 0;
+      }
+      #tools {
+        flex: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        justify-content: flex-end;
+      }
+      #toggle {
+        font-size: 14px;
+        font-weight: 600;
+        padding: 5px 14px;
+        border: 1px solid #ffffff80;
+        background: none;
+        color: #fff;
+      }
+      #toggle:hover {
+        background: #0f4437;
+      }
+      #viewer {
+        flex: 0 0 var(--panel, 48%);
+        min-width: 0;
+        animation: slide-in 0.18s ease-out;
+        height: 100vh;
+        position: sticky;
+        top: 0;
+        display: flex;
+        flex-direction: column;
+        background: #dfe4e0;
+      }
+      @keyframes slide-in {
+        from {
+          transform: translateX(80px);
+          opacity: 0.4;
+        }
+      }
+      #divider {
+        flex: none;
+        width: 8px;
+        margin: 0 -4px;
+        height: 100vh;
+        position: sticky;
+        top: 0;
+        z-index: 3;
+        cursor: col-resize;
+        touch-action: none;
+      }
+      #divider::after {
+        content: "";
+        position: absolute;
+        inset: 0 3px;
+        background: var(--line);
+      }
+      #divider:hover::after,
+      #divider:focus-visible::after,
+      .resizing #divider::after {
+        background: var(--green);
+        inset: 0 2px;
+      }
+      .resizing {
+        cursor: col-resize;
+        user-select: none;
+      }
+      #drawer {
+        position: fixed;
+        top: 50%;
+        right: 0;
+        z-index: 4;
+        width: 22px;
+        height: 64px;
+        margin-top: -32px;
+        padding: 0;
+        border: 1px solid var(--line);
+        border-right: 0;
+        border-radius: 8px 0 0 8px;
+        background: #fff;
+        color: var(--green);
+        font-size: 20px;
+        line-height: 1;
+        box-shadow: -2px 2px 8px #17231f1f;
+      }
+      #drawer:hover {
+        background: var(--tint);
+      }
+      .open #drawer {
+        right: var(--panel, 48%);
+      }
+      #close {
+        display: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #viewer {
+          animation: none;
+        }
+      }
+      #bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        font-size: 14.5px;
+      }
+      #bar input {
+        flex: none;
+        width: 52px;
+        padding: 3px 6px;
+        font-size: 14.5px;
+        text-align: center;
+        border: 1px solid var(--line);
+      }
+      #bar button {
+        padding: 3px 11px;
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--green);
+      }
+      #bar button:hover {
+        background: var(--tint);
+      }
+      #bar a {
+        color: var(--green);
+        margin-left: auto;
+      }
+      #pages {
+        flex: 1;
+        overflow: auto;
+        position: relative;
+        padding: 12px;
+      }
+      .page {
+        position: relative;
+        width: var(--zoom, 140%);
+        aspect-ratio: 595 / 842;
+        margin: 0 auto 12px;
+        background: #fff;
+        box-shadow: 0 1px 5px #17231f33;
+      }
+      .page img {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .mark {
+        position: absolute;
+        left: 18%;
+        right: 17%;
+        background: #ffd36b66;
+        border-left: 4px solid #e0a526;
+        mix-blend-mode: multiply;
+        pointer-events: none;
+      }
+      .jump {
+        padding: 0 2px;
+        border: 0;
+        background: none;
+        color: var(--green);
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .jump:hover {
+        background: var(--tint);
+      }
+      summary .jump {
+        float: right;
+        margin-left: 12px;
+        font-size: 14.5px;
+      }
+      @media (max-width: 900px) {
+        #divider,
+        .open #drawer {
+          display: none;
+        }
+        #close {
+          display: block;
+        }
+        #viewer {
+          position: fixed;
+          inset: 0;
+          z-index: 10;
+          height: auto;
+          border: 0;
+        }
+      }
     </style>
   </head>
   <body>
-    <header>
-      <div>
-        <div>
-          <h1>Campus rules assistant</h1>
-          <p>BITS Pilani Academic Regulations, March 2023</p>
+    <div id="layout">
+      <div id="left">
+        <header>
+          <div>
+            <div>
+              <h1>Campus rules assistant</h1>
+              <p>BITS Pilani Academic Regulations, March 2023</p>
+            </div>
+            <div id="tools">
+              <span id="net"></span>
+              <button id="toggle" type="button" aria-expanded="false" aria-controls="viewer">
+                Show document
+              </button>
+            </div>
+          </div>
+        </header>
+        <main>
+          <form>
+            <input
+              id="q"
+              aria-label="Your question"
+              placeholder="Ask about grades, registration, thesis…"
+              maxlength="500"
+              autocomplete="off"
+              autofocus
+              required
+            />
+            <button id="ask">Ask</button>
+          </form>
+          <div id="try">
+            <button type="button">What CGPA do I need for distinction?</button>
+            <button type="button">How many courses can I take with a 9-unit thesis?</button>
+            <button type="button">What is the hostel fee?</button>
+          </div>
+          <div id="out" hidden>
+            <div id="card" aria-live="polite">
+              <p id="asked"></p>
+              <p id="answer"></p>
+              <p id="warn" hidden></p>
+              <p id="meta" hidden></p>
+            </div>
+            <h2 id="srch" hidden></h2>
+            <div id="src"></div>
+          </div>
+          <footer>
+            Answers can be wrong, so check the passage before you act on one. Student project, not an official
+            BITS service. Model: {{MODEL}}.
+          </footer>
+        </main>
+      </div>
+      <div
+        id="divider"
+        role="separator"
+        aria-orientation="vertical"
+        aria-label="Resize document panel"
+        tabindex="0"
+        title="Drag to resize, double-click to reset"
+        hidden
+      ></div>
+      <button id="drawer" type="button" aria-controls="viewer"></button>
+      <aside id="viewer" aria-label="Academic Regulations document" hidden>
+        <div id="bar">
+          <label for="page-number">Page</label>
+          <input id="page-number" inputmode="numeric" value="1" />
+          <span id="page-count"></span>
+          <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+          <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+          <a href="/regulations.pdf" target="_blank">Open PDF</a>
+          <button id="close" type="button">Close</button>
         </div>
-        <span id="net"></span>
-      </div>
-    </header>
-    <main>
-      <form>
-        <input
-          id="q"
-          aria-label="Your question"
-          placeholder="Ask about grades, registration, thesis…"
-          maxlength="500"
-          autocomplete="off"
-          autofocus
-          required
-        />
-        <button id="ask">Ask</button>
-      </form>
-      <div id="try">
-        <button type="button">What CGPA do I need for distinction?</button>
-        <button type="button">How many courses can I take with a 9-unit thesis?</button>
-        <button type="button">What is the hostel fee?</button>
-      </div>
-      <div id="out" hidden>
-        <div id="card" aria-live="polite">
-          <p id="asked"></p>
-          <p id="answer"></p>
-          <p id="warn" hidden></p>
-          <p id="meta" hidden></p>
-        </div>
-        <h2 id="srch" hidden></h2>
-        <div id="src"></div>
-      </div>
-      <footer>
-        Answers can be wrong, so check the passage before you act on one. Student project, not an official
-        BITS service. Model: {{MODEL}}.
-      </footer>
-    </main>
+        <div id="pages" tabindex="0"></div>
+      </aside>
+    </div>
     <script>
       // ---------- Page elements ----------
       const form = document.querySelector("form");
@@ -283,6 +510,13 @@
       const timing = document.querySelector("#meta");
       const sourcesTitle = document.querySelector("#srch");
       const sources = document.querySelector("#src");
+      const viewer = document.querySelector("#viewer");
+      const layout = document.querySelector("#layout");
+      const divider = document.querySelector("#divider");
+      const drawer = document.querySelector("#drawer");
+      const viewerToggle = document.querySelector("#toggle");
+      const pageList = document.querySelector("#pages");
+      const pageNumber = document.querySelector("#page-number");
 
       function createElement(tag, className, text) {
         const element = document.createElement(tag);
@@ -296,6 +530,99 @@
         const offline = !navigator.onLine;
         networkBadge.textContent = offline ? "No internet, still working" : "Runs on this laptop";
         networkBadge.classList.toggle("off", offline);
+      }
+
+      // ---------- Document panel ----------
+      let clausePlaces = {}; // clause number -> where it is in the PDF, such as {"9.04": [{page, top, bottom}]}
+      let zoom = 140; // percent of the panel width; the PDF has wide margins
+      let panelWidth = 48; // percent of the window
+
+      async function loadDocument() {
+        const info = await (await fetch("/document")).json();
+        clausePlaces = info.clauses;
+        document.querySelector("#page-count").textContent = `of ${info.pages}`;
+        for (let number = 1; number <= info.pages; number++) {
+          const page = createElement("div", "page", "");
+          const image = document.createElement("img");
+          image.loading = "lazy"; // only fetch a page when it scrolls near
+          image.alt = `Page ${number}`;
+          image.src = `/page/${number}.png`;
+          page.append(image);
+          pageList.append(page);
+        }
+      }
+
+      function showViewer(visible) {
+        viewer.hidden = !visible;
+        divider.hidden = !visible;
+        layout.classList.toggle("open", visible);
+        drawer.textContent = visible ? "›" : "‹";
+        drawer.title = visible ? "Hide document" : "Show document";
+        drawer.setAttribute("aria-label", drawer.title);
+        drawer.setAttribute("aria-expanded", visible);
+        viewerToggle.textContent = visible ? "Hide document" : "Show document";
+        viewerToggle.setAttribute("aria-expanded", visible);
+        if (visible) centrePages();
+      }
+
+      // Zoomed pages are wider than the panel, so keep their middle in view.
+      function centrePages() {
+        pageList.scrollLeft = (pageList.scrollWidth - pageList.clientWidth) / 2;
+      }
+
+      // Scroll to a position on a page. "top" is a fraction of the page height.
+      function scrollToPage(number, top = 0) {
+        const page = pageList.children[number - 1];
+        if (!page) return;
+        pageList.scrollTop = page.offsetTop + top * page.offsetHeight - (top > 0 ? 60 : 12);
+      }
+
+      // Open the panel, highlight a clause and scroll to it.
+      function jumpTo(places) {
+        showViewer(true);
+        pageList.querySelectorAll(".mark").forEach((mark) => mark.remove());
+        for (const place of places) {
+          const mark = createElement("div", "mark", "");
+          mark.style.top = `${place.top * 100}%`;
+          mark.style.height = `${(place.bottom - place.top) * 100}%`;
+          pageList.children[place.page - 1].append(mark);
+        }
+        scrollToPage(places[0].page, places[0].top);
+      }
+
+      function createJumpButton(text, places) {
+        const button = createElement("button", "jump", text);
+        button.type = "button";
+        button.addEventListener("click", () => jumpTo(places));
+        return button;
+      }
+
+      // Pages change height when resized, so stay at the same place in the document.
+      function keepPlace(resize) {
+        const place = pageList.scrollTop / pageList.scrollHeight;
+        resize();
+        pageList.scrollTop = place * pageList.scrollHeight;
+        centrePages();
+      }
+
+      function changeZoom(step) {
+        zoom = Math.min(250, Math.max(50, zoom + step));
+        keepPlace(() => pageList.style.setProperty("--zoom", `${zoom}%`));
+      }
+
+      // Width is a percentage of the window, kept between 25% and 75%.
+      function setPanelWidth(percent) {
+        panelWidth = Math.min(75, Math.max(25, percent));
+        keepPlace(() => layout.style.setProperty("--panel", `${panelWidth}%`));
+        divider.setAttribute("aria-valuenow", Math.round(panelWidth));
+      }
+
+      // The current page is the last one that starts above the middle of the panel.
+      function updatePageNumber() {
+        if (document.activeElement === pageNumber) return;
+        const middle = pageList.scrollTop + pageList.clientHeight / 2;
+        const current = [...pageList.children].findLastIndex((page) => page.offsetTop <= middle);
+        pageNumber.value = Math.max(current, 0) + 1;
       }
 
       // ---------- Passages ----------
@@ -325,6 +652,7 @@
         const name = isNumbered ? `Clause ${passage.clause}` : passage.clause;
 
         const summary = document.createElement("summary");
+        if (passage.marks.length > 0) summary.append(createJumpButton("Show in PDF", passage.marks));
         if (isCited) summary.append(createElement("span", "tag", "Cited"));
         summary.append(createElement("b", "", name));
         summary.append(createElement("span", "", `PDF page ${passage.pages.join("–")}, ${passage.section}`));
@@ -358,6 +686,14 @@
       }
 
       // ---------- Answer ----------
+      // Write the answer, turning each clause number into a link to that clause in the PDF.
+      function showAnswer(text) {
+        answerText.replaceChildren();
+        for (const part of text.split(/\b(\d{1,2}\.\d{2}[a-z]?)(?![\d.])/)) {
+          answerText.append(clausePlaces[part] ? createJumpButton(part, clausePlaces[part]) : part);
+        }
+      }
+
       function getWarning(result) {
         if (result.unsupported.length > 0) {
           const clauses = result.unsupported.join(", ");
@@ -378,7 +714,7 @@
       }
 
       function showResult(result) {
-        answerText.textContent = result.answer;
+        showAnswer(result.answer);
 
         warning.textContent = getWarning(result);
         warning.hidden = warning.textContent === "";
@@ -430,9 +766,38 @@
         });
       });
 
+      viewerToggle.addEventListener("click", () => showViewer(viewer.hidden));
+      drawer.addEventListener("click", () => showViewer(viewer.hidden));
+
+      // Drag the divider, or use the arrow keys on it, to resize the panel.
+      divider.addEventListener("mousedown", (event) => event.preventDefault()); // no text selection or drag
+      divider.addEventListener("pointerdown", (event) => {
+        divider.setPointerCapture(event.pointerId);
+        document.body.classList.add("resizing");
+        divider.focus({ preventScroll: true });
+      });
+      divider.addEventListener("pointermove", (event) => {
+        if (!divider.hasPointerCapture(event.pointerId)) return;
+        setPanelWidth(100 - (event.clientX / layout.clientWidth) * 100);
+      });
+      divider.addEventListener("lostpointercapture", () => document.body.classList.remove("resizing"));
+      divider.addEventListener("dblclick", () => setPanelWidth(48));
+      divider.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowLeft") setPanelWidth(panelWidth + 3);
+        if (event.key === "ArrowRight") setPanelWidth(panelWidth - 3);
+      });
+
+      document.querySelector("#close").addEventListener("click", () => showViewer(false));
+      document.querySelector("#zoom-in").addEventListener("click", () => changeZoom(25));
+      document.querySelector("#zoom-out").addEventListener("click", () => changeZoom(-25));
+      pageNumber.addEventListener("change", () => scrollToPage(Number(pageNumber.value)));
+      pageList.addEventListener("scroll", updatePageNumber);
+
       window.addEventListener("online", updateNetworkBadge);
       window.addEventListener("offline", updateNetworkBadge);
       updateNetworkBadge();
+      showViewer(false);
+      loadDocument();
     </script>
   </body>
 </html>
