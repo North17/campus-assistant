@@ -1,0 +1,26 @@
+﻿id,type,question,expected_answer,expected_clause,pdf_page
+1,easy,I am a first degree student. How many units can I take in 1 semester?,25 at most (excluding deficiency/audit courses),1.01,4
+2,easy,What is the course limit for summer term?,"At most 3 courses, not exceeding 10 units",1.03,4
+3,easy,By when should we receive the course handout for a course?,Within 1 week of classwork starting,4.04,23
+4,easy,What is the fewest number of evaluative components a course can have?,"3,  including comprehensive exam",4.05,24
+5,easy,What is the CGPA floor for a higher degree student?,5.5,5.02,31
+6,easy,What is the deadline for clearing an I report after a semester?,Within two weeks of the semester ending (Dean may relax it),4.13,26
+7,easy,How many minors can a student do?,1 at most,7.37,46
+8,easy,How many copies of first degree thesis should be handed in?,"Two typed copies plus a soft copy, with the supervisor's certificate",6.22,39
+9,easy,How long must instructors keep their evaluation records?,At least two semesters after the course is completed,4.23,29
+10,easy,What is the usual time limit for submitting PhD thesis?,"Ten semesters, excluding summer terms, counted from the semester after passing the qualifying exam",8.25,52
+11,hard,"My CGPA is a safe 6.8 but I got 2 E grades in 1 semester, any issues?",The student comes under ACB: more than one E is an affliction even with a good CGPA. They also lose options such as substitution and withdrawal,5.02; 5.03,31
+12,hard,What happens if I repeat a cleared course and get a worse grade?,"The new grade replaces the old one in the CGPA, even though it is lower",4.21,29
+13,hard,Difference between an NC in a elective vs compulsory course?,"Elective: repeat it, or ignore it and take another course. Compulsory: must register again and get a valid grade",4.2,28
+14,hard,What does a single degree student need to do along with 9 credit thesis?,At least 2 additional electives of at least 6 units (open electives rise to at least 7 courses and 21 units),6.16,37
+15,hard,What happens if an I report is not cleared when next semester registration starts?,Cannot register for that semester; should seek permission to stay away,3.09; 4.14,14
+16,hard,What happens if a dual degree student never states which degree gets PS and which gets thesis?,"Dean PS decides, and that decision is final. The choice was due no later than one semester after PS I",7.13,42
+17,hard,What if a student skips a semester without asking anyone?,"Name is struck off the rolls. If allowed back, the student follows the current structure, regulations and fees",1.21,8
+18,hard,Can you stay 1 extra semester after finishing requirements to complete a minor?,"At most one semester, with at least 3 new courses of at least 9 units, and permission at least one semester beforehand",2.09,10
+19,hard,Can a dual degree student get Distinction in 1 degree and First Division in another?,Not possible: both degrees get the same division,7.14,42
+20,hard,Can one repeat a course for a better grade while having backlogs?,Only after registering for all backlog courses and all prescribed courses for that semester,3.25 II,20
+21,absent,What is the exact fine for late registration?,Not covered,,
+22,absent,What is the CGPA cutoff for merit scholarship?,Not covered,,
+23,absent,What is the monthly PhD fellowship amount?,Not covered,,
+24,absent,What is the similarity limit in the plagiarism check for thesis submission?,Not covered,,
+25,absent,Is there a fee for getting an answer script rechecked?,Not covered,,

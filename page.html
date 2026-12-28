@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Campus rules assistant</title>
+    <style>
+      :root {
+        --ink: #17231f;
+        --soft: #5a6762;
+        --line: #d3dbd6;
+        --bg: #f3f5f2;
+        --green: #17594a;
+        --tint: #e4efea;
+        --amber: #8a4b08;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.6 "Segoe UI",
+          system-ui,
+          sans-serif;
+      }
+      header {
+        background: var(--green);
+        color: #fff;
+      }
+      header > div,
+      main {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      header > div {
+        padding-top: 26px;
+        padding-bottom: 64px;
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        align-items: flex-start;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 1.25;
+        margin: 0;
+      }
+      header p {
+        margin: 4px 0 0;
+        color: #d3e5de;
+      }
+      #net {
+        flex: none;
+        white-space: nowrap;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 5px 12px;
+        border-radius: 99px;
+        background: #0f4437;
+      }
+      #net.off {
+        background: #ffd36b;
+        color: #3a2a00;
+      }
+      main {
+        margin-top: -38px;
+        padding-bottom: 64px;
+      }
+      form {
+        display: flex;
+        gap: 8px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 8px;
+        box-shadow: 0 4px 16px #17231f14;
+      }
+      input {
+        flex: 1;
+        min-width: 0;
+        font: inherit;
+        font-size: 18px;
+        padding: 10px 12px;
+        border: 0;
+        border-radius: 6px;
+        background: none;
+        color: inherit;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+        border-radius: 6px;
+      }
+      #ask {
+        font-weight: 600;
+        border: 0;
+        padding: 10px 26px;
+        background: var(--green);
+        color: #fff;
+      }
+      #ask:hover {
+        background: #0f4437;
+      }
+      #ask:disabled {
+        opacity: 0.55;
+        cursor: wait;
+      }
+      :focus-visible {
+        outline: 3px solid #e0a526;
+        outline-offset: 1px;
+      }
+      #try {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 14px 0 0;
+      }
+      #try button {
+        font-size: 14.5px;
+        padding: 6px 12px;
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--green);
+      }
+      #try button:hover {
+        background: var(--tint);
+      }
+      #out {
+        margin-top: 28px;
+      }
+      #card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 22px 26px;
+      }
+      #asked {
+        margin: 0 0 8px;
+        color: var(--soft);
+      }
+      #answer {
+        font-size: 20px;
+        line-height: 1.55;
+        margin: 0;
+        white-space: pre-line;
+        overflow-wrap: anywhere;
+      }
+      #warn {
+        margin: 16px 0 0;
+        padding: 10px 14px;
+        border-radius: 6px;
+        background: #fdf0d9;
+        color: var(--amber);
+        font-weight: 600;
+      }
+      #meta {
+        margin: 16px 0 0;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+        color: var(--soft);
+        font-size: 14.5px;
+      }
+      h2 {
+        font-size: 18px;
+        margin: 30px 0 10px;
+      }
+      details {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        margin: 8px 0;
+      }
+      summary {
+        cursor: pointer;
+        padding: 12px 18px;
+      }
+      summary b {
+        margin-right: 10px;
+      }
+      summary span {
+        color: var(--soft);
+        font-size: 15px;
+      }
+      summary .tag {
+        float: right;
+        margin-left: 10px;
+        background: var(--tint);
+        color: var(--green);
+        font-weight: 600;
+        font-size: 13.5px;
+        padding: 1px 10px;
+        border-radius: 99px;
+      }
+      .text {
+        padding: 2px 18px 14px;
+        border-top: 1px solid var(--line);
+      }
+      .text p {
+        margin: 10px 0 0;
+      }
+      .text p.item {
+        padding-left: 24px;
+      }
+      footer {
+        margin-top: 36px;
+        color: var(--soft);
+        font-size: 14.5px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 560px) {
+        header > div {
+          flex-direction: column;
+          gap: 10px;
+        }
+        form {
+          flex-direction: column;
+        }
+        #card {
+          padding: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <div>
+          <h1>Campus rules assistant</h1>
+          <p>BITS Pilani Academic Regulations, March 2023</p>
+        </div>
+        <span id="net"></span>
+      </div>
+    </header>
+    <main>
+      <form>
+        <input
+          id="q"
+          aria-label="Your question"
+          placeholder="Ask about grades, registration, thesis…"
+          maxlength="500"
+          autocomplete="off"
+          autofocus
+          required
+        />
+        <button id="ask">Ask</button>
+      </form>
+      <div id="try">
+        <button type="button">What CGPA do I need for distinction?</button>
+        <button type="button">How many courses can I take with a 9-unit thesis?</button>
+        <button type="button">What is the hostel fee?</button>
+      </div>
+      <div id="out" hidden>
+        <div id="card" aria-live="polite">
+          <p id="asked"></p>
+          <p id="answer"></p>
+          <p id="warn" hidden></p>
+          <p id="meta" hidden></p>
+        </div>
+        <h2 id="srch" hidden></h2>
+        <div id="src"></div>
+      </div>
+      <footer>
+        Answers can be wrong, so check the passage before you act on one. Student project, not an official
+        BITS service. Model: {{MODEL}}.
+      </footer>
+    </main>
+    <script>
+      // ---------- Page elements ----------
+      const form = document.querySelector("form");
+      const questionBox = document.querySelector("#q");
+      const askButton = document.querySelector("#ask");
+      const networkBadge = document.querySelector("#net");
+      const output = document.querySelector("#out");
+      const askedText = document.querySelector("#asked");
+      const answerText = document.querySelector("#answer");
+      const warning = document.querySelector("#warn");
+      const timing = document.querySelector("#meta");
+      const sourcesTitle = document.querySelector("#srch");
+      const sources = document.querySelector("#src");
+
+      function createElement(tag, className, text) {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        element.textContent = text;
+        return element;
+      }
+
+      // ---------- Online / offline badge ----------
+      function updateNetworkBadge() {
+        const offline = !navigator.onLine;
+        networkBadge.textContent = offline ? "No internet, still working" : "Runs on this laptop";
+        networkBadge.classList.toggle("off", offline);
+      }
+
+      // ---------- Passages ----------
+      // Matches the start of a list item, such as "(a) ", "II. ", "3. " or "• ".
+      const LIST_ITEM = /^(\([a-z]{1,4}\)|[IVX]+\.|\d{1,2}\.|•)\s/;
+
+      // The PDF breaks every line, so join lines back into paragraphs.
+      // List items, and lines after a short line (tables), stay on their own line.
+      function joinLines(text) {
+        const paragraphs = [];
+        let previous = "";
+        for (const line of text.split("\n")) {
+          const startsNew = paragraphs.length === 0 || LIST_ITEM.test(line) || previous.length < 60;
+          if (startsNew) {
+            paragraphs.push(line);
+          } else {
+            const space = previous.endsWith("-") ? "" : " ";
+            paragraphs[paragraphs.length - 1] += space + line;
+          }
+          previous = line;
+        }
+        return paragraphs;
+      }
+
+      function createPassage(passage, isCited, isOpen) {
+        const isNumbered = /^\d/.test(passage.clause);
+        const name = isNumbered ? `Clause ${passage.clause}` : passage.clause;
+
+        const summary = document.createElement("summary");
+        if (isCited) summary.append(createElement("span", "tag", "Cited"));
+        summary.append(createElement("b", "", name));
+        summary.append(createElement("span", "", `PDF page ${passage.pages.join("–")}, ${passage.section}`));
+
+        const body = createElement("div", "text", "");
+        for (const paragraph of joinLines(passage.text)) {
+          body.append(createElement("p", LIST_ITEM.test(paragraph) ? "item" : "", paragraph));
+        }
+
+        const details = document.createElement("details");
+        details.open = isOpen;
+        details.append(summary, body);
+        return details;
+      }
+
+      function showPassages(result) {
+        sourcesTitle.hidden = false;
+        sourcesTitle.textContent = result.refused ? "Closest passages it searched" : "Passages it read";
+
+        // Clause numbers mentioned in the answer, such as "9.04".
+        const citedNumbers = result.refused ? [] : result.answer.match(/\b\d{1,2}\.\d{2}[a-z]?/g) || [];
+        const isCited = (passage) => citedNumbers.includes(passage.clause.match(/^[\d.]+[a-z]?/)?.[0]);
+
+        // Open the first cited passage, or the first passage if none is cited. Open none after a refusal.
+        const firstCited = result.passages.findIndex(isCited);
+        const openIndex = result.refused ? -1 : Math.max(firstCited, 0);
+
+        result.passages.forEach((passage, index) => {
+          sources.append(createPassage(passage, isCited(passage), index === openIndex));
+        });
+      }
+
+      // ---------- Answer ----------
+      function getWarning(result) {
+        if (result.unsupported.length > 0) {
+          const clauses = result.unsupported.join(", ");
+          return `Check this answer. It cites clause ${clauses}, which was not in the passages it read.`;
+        }
+        if (result.no_citation) return "Check this answer. It does not cite a clause.";
+        return "";
+      }
+
+      function showLoading(question) {
+        output.hidden = false;
+        askedText.textContent = question;
+        answerText.textContent = "Reading the regulations…";
+        warning.hidden = true;
+        timing.hidden = true;
+        sourcesTitle.hidden = true;
+        sources.replaceChildren();
+      }
+
+      function showResult(result) {
+        answerText.textContent = result.answer;
+
+        warning.textContent = getWarning(result);
+        warning.hidden = warning.textContent === "";
+
+        timing.hidden = false;
+        timing.textContent = `Answered in ${result.total_s.toFixed(1)} seconds on this laptop. No cloud service was used.`;
+        // The full breakdown appears when you hover over the line.
+        timing.title = [
+          `Search ${result.search_s.toFixed(1)} s`,
+          `load ${result.load_s.toFixed(1)} s`,
+          `read ${result.tokens_read} tokens in ${result.read_s.toFixed(1)} s`,
+          `wrote ${result.tokens_written} in ${result.write_s.toFixed(1)} s`,
+        ].join(", ");
+
+        showPassages(result);
+      }
+
+      async function ask(question) {
+        const response = await fetch("/ask", { method: "POST", body: JSON.stringify({ question }) });
+        const result = await response.json();
+        if (result.error) throw new Error(result.error);
+        return result;
+      }
+
+      // ---------- Events ----------
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const question = questionBox.value.trim();
+        if (askButton.disabled || !question) return;
+
+        askButton.disabled = true;
+        showLoading(question);
+        try {
+          showResult(await ask(question));
+        } catch (error) {
+          // fetch throws a TypeError when it cannot reach app.py.
+          const serverStopped = error instanceof TypeError;
+          answerText.textContent = serverStopped
+            ? "The assistant has stopped. Start app.py again, then retry."
+            : error.message;
+        }
+        askButton.disabled = false;
+      });
+
+      document.querySelectorAll("#try button").forEach((button) => {
+        button.addEventListener("click", () => {
+          questionBox.value = button.textContent.trim();
+          form.requestSubmit();
+        });
+      });
+
+      window.addEventListener("online", updateNetworkBadge);
+      window.addEventListener("offline", updateNetworkBadge);
+      updateNetworkBadge();
+    </script>
+  </body>
+</html>

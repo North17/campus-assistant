@@ -1,0 +1,5 @@
+__pycache__/
+.venv/
+*.pdf
+eval/questions-starter.csv
+eval/results-hybrid-suggested.csv
